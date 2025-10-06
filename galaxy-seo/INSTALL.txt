@@ -1,0 +1,67 @@
+GALAXY SEO - INSTALLATION INSTRUCTIONS
+========================================
+
+Version: 1.0.0
+WordPress Required: 5.0 or higher
+PHP Required: 7.4 or higher
+
+QUICK INSTALL:
+--------------
+1. Download the 'galaxy-seo' folder
+2. Compress it into a ZIP file (galaxy-seo.zip)
+3. In WordPress admin: Plugins → Add New → Upload Plugin
+4. Upload galaxy-seo.zip and click "Install Now"
+5. Click "Activate Plugin"
+6. Done! The plugin is ready to use.
+
+MANUAL INSTALL:
+---------------
+1. Upload the 'galaxy-seo' folder to /wp-content/plugins/
+2. In WordPress admin: Plugins → Installed Plugins
+3. Find "Galaxy SEO" and click "Activate"
+4. Done!
+
+CONFIGURATION:
+--------------
+1. Go to Galaxy SEO in your WordPress admin menu
+2. Configure global SEO settings
+3. Your XML sitemap is automatically available at: yoursite.com/sitemap.xml
+
+USING THE PLUGIN:
+-----------------
+1. Edit any post or page
+2. Scroll down to the "Galaxy SEO" meta box
+3. Enter your focus keyword
+4. Fill in SEO title and meta description
+5. Watch your SEO score update in real-time!
+6. Aim for a score of 80+ for best results
+
+SEO SCORE CRITERIA (10 checks):
+--------------------------------
+✓ Focus keyword in SEO title
+✓ Focus keyword in meta description  
+✓ Focus keyword in content
+✓ SEO title length (50-60 characters ideal)
+✓ Meta description length (150-160 characters ideal)
+✓ Content word count (300+ words)
+✓ Content has images
+✓ Images have alt tags
+✓ Has internal links
+✓ Has external links
+
+FEATURES:
+---------
+- Real-time SEO scoring (0-100)
+- Meta title & description management
+- Open Graph tags for social sharing
+- Twitter Card support
+- Canonical URL control
+- Robots meta tags (index/noindex, follow/nofollow)
+- XML sitemap generation
+- Character count indicators
+- Visual SEO checklist
+- Admin settings page
+
+SUPPORT:
+--------
+For issues or feature requests, please contact support.

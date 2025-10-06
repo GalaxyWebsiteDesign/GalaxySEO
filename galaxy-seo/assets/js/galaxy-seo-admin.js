@@ -66,9 +66,17 @@ jQuery(document).ready(function($) {
 
         getContent: function() {
             if (typeof tinymce !== 'undefined' && tinymce.get('content')) {
-                return tinymce.get('content').getContent({format: 'text'});
+                return tinymce.get('content').getContent();
             }
             return $('#content').val() || '';
+        },
+        
+        getContentText: function() {
+            if (typeof tinymce !== 'undefined' && tinymce.get('content')) {
+                return tinymce.get('content').getContent({format: 'text'});
+            }
+            var content = $('#content').val() || '';
+            return $('<div>').html(content).text();
         },
 
         calculateScore: function() {
@@ -88,13 +96,13 @@ jQuery(document).ready(function($) {
             var focusKeyword = $('#galaxy_seo_focus_keyword').val().toLowerCase().trim();
             var seoTitle = ($('#galaxy_seo_title').val() || $('#galaxy_seo_title').attr('placeholder')).toLowerCase();
             var seoDescription = $('#galaxy_seo_description').val().toLowerCase();
-            var content = this.getContent().toLowerCase();
+            var contentText = this.getContentText().toLowerCase();
             var contentHTML = this.getContent();
 
             if (focusKeyword) {
                 checks.keyword_in_title = seoTitle.indexOf(focusKeyword) !== -1;
                 checks.keyword_in_description = seoDescription.indexOf(focusKeyword) !== -1;
-                checks.keyword_in_content = content.indexOf(focusKeyword) !== -1;
+                checks.keyword_in_content = contentText.indexOf(focusKeyword) !== -1;
             }
 
             var titleLength = $('#galaxy_seo_title').val().length;
@@ -103,7 +111,7 @@ jQuery(document).ready(function($) {
             var descriptionLength = $('#galaxy_seo_description').val().length;
             checks.description_length = descriptionLength >= 150 && descriptionLength <= 160;
 
-            var wordCount = content.trim().split(/\s+/).length;
+            var wordCount = contentText.trim().split(/\s+/).length;
             checks.content_length = wordCount >= 300;
 
             checks.has_images = contentHTML.indexOf('<img') !== -1;
