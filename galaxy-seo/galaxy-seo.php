@@ -40,6 +40,8 @@ class Galaxy_SEO {
         require_once GALAXY_SEO_PLUGIN_DIR . 'includes/class-galaxy-seo-frontend.php';
         require_once GALAXY_SEO_PLUGIN_DIR . 'includes/class-galaxy-seo-sitemap.php';
         require_once GALAXY_SEO_PLUGIN_DIR . 'includes/class-galaxy-seo-settings.php';
+        require_once GALAXY_SEO_PLUGIN_DIR . 'includes/class-galaxy-seo-posts-list.php';
+        require_once GALAXY_SEO_PLUGIN_DIR . 'includes/class-galaxy-seo-schema.php';
     }
 
     private function init_hooks() {
@@ -53,6 +55,8 @@ class Galaxy_SEO {
         Galaxy_SEO_Frontend::get_instance();
         Galaxy_SEO_Sitemap::get_instance();
         Galaxy_SEO_Settings::get_instance();
+        Galaxy_SEO_Posts_List::get_instance();
+        Galaxy_SEO_Schema::get_instance();
     }
 
     public function activate() {
