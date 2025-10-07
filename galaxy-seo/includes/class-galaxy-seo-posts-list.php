@@ -154,7 +154,7 @@ class Galaxy_SEO_Posts_List {
             wp_send_json_error('Permission denied');
         }
         
-        $fields = array(
+        $text_fields = array(
             '_galaxy_seo_title',
             '_galaxy_seo_description',
             '_galaxy_seo_focus_keyword',
@@ -167,14 +167,28 @@ class Galaxy_SEO_Posts_List {
             '_galaxy_seo_twitter_title',
             '_galaxy_seo_twitter_description',
             '_galaxy_seo_schema_type',
-            '_galaxy_seo_schema_data',
         );
         
-        foreach ($fields as $field) {
+        foreach ($text_fields as $field) {
             $key = str_replace('_galaxy_seo_', '', $field);
             if (isset($_POST[$key])) {
                 update_post_meta($post_id, $field, sanitize_text_field($_POST[$key]));
             }
+        }
+        
+        if (isset($_POST['schema_data'])) {
+            $schema_data = wp_unslash($_POST['schema_data']);
+            $schema_data = wp_check_invalid_utf8($schema_data);
+            
+            if (!empty($schema_data)) {
+                json_decode($schema_data);
+                if (json_last_error() !== JSON_ERROR_NONE) {
+                    wp_send_json_error('Invalid JSON schema data');
+                    return;
+                }
+            }
+            
+            update_post_meta($post_id, '_galaxy_seo_schema_data', $schema_data);
         }
         
         wp_send_json_success(array('message' => 'SEO data saved successfully'));
