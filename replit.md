@@ -2,7 +2,7 @@
 
 ## Overview
 
-Galaxy SEO is a WordPress plugin that provides comprehensive SEO optimization tools for posts and pages. The plugin offers real-time SEO scoring, meta tag management, and XML sitemap generation. It analyzes content against 10 SEO criteria and provides a visual score display with actionable feedback to help content creators optimize their pages for search engines.
+Galaxy SEO is a WordPress plugin that provides comprehensive SEO optimization tools for posts and pages. The plugin offers real-time SEO scoring, meta tag management, XML sitemap generation, and Schema markup support. It features both in-editor meta boxes and a powerful posts-list SEO Edit modal for quick bulk editing. It analyzes content against 10 SEO criteria and provides visual score displays with actionable feedback to help content creators optimize their pages for search engines.
 
 ## User Preferences
 
@@ -51,6 +51,29 @@ Preferred communication style: Simple, everyday language.
 - **Automatic Generation**: Sitemap available at `/sitemap.xml`
 - **Dynamic Updates**: Regenerated when content changes
 - **Rationale**: Essential SEO feature that requires no manual configuration
+
+### SEO Edit Modal (Posts List Integration)
+- **Quick Access**: SEO Edit link appears in row actions on posts/pages list
+- **Modal Interface**: Beautiful tabbed modal (Basic SEO, Social Media, Advanced, Schema)
+- **SEO Score Column**: Visual score badges (0-100) displayed in posts list
+- **AJAX Saving**: Updates save without page reload for fast editing
+- **Bulk Workflow**: Edit SEO data from posts list without entering page editor
+- **Rationale**: Streamlines SEO management workflow, especially for bulk optimization
+
+### Schema Markup System
+- **Structured Data Types**: Article, BlogPosting, NewsArticle, Organization, LocalBusiness, Product, FAQPage, HowTo, Review
+- **Auto-Generation**: Automatic schema creation based on post content and metadata
+- **Custom JSON-LD**: Advanced users can input custom Schema.org JSON-LD markup
+- **JSON Validation**: Built-in validation prevents invalid schema from being saved
+- **Frontend Output**: Automatic JSON-LD script injection in page head
+- **Rationale**: Rich snippets and enhanced search visibility through structured data
+
+### Social Media Optimization
+- **Custom Fields**: Dedicated fields for Open Graph and Twitter Card customization
+- **Image Selection**: Custom social sharing images per post
+- **Fallback Logic**: Automatic fallback to SEO title/description if social fields are empty
+- **Platform Support**: Facebook Open Graph and Twitter Cards fully supported
+- **Rationale**: Optimized appearance when content is shared on social platforms
 
 ## External Dependencies
 

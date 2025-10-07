@@ -200,32 +200,32 @@
                 </div>
                 
                 <div class="feature">
-                    <h3>📝 Meta Management</h3>
+                    <h3>⚡ Posts List SEO Edit</h3>
                     <ul>
-                        <li>Custom SEO titles</li>
-                        <li>Meta descriptions</li>
-                        <li>Focus keyword tracking</li>
-                        <li>Character count indicators</li>
+                        <li>SEO Edit modal from posts list</li>
+                        <li>No need to enter page editor</li>
+                        <li>SEO score column display</li>
+                        <li>AJAX fast saving</li>
                     </ul>
                 </div>
                 
                 <div class="feature">
-                    <h3>🔗 Advanced Features</h3>
+                    <h3>📊 Schema Markup</h3>
                     <ul>
-                        <li>Open Graph tags</li>
-                        <li>Twitter Card support</li>
-                        <li>Canonical URLs</li>
-                        <li>Robots meta control</li>
+                        <li>9 schema types supported</li>
+                        <li>Auto-generated JSON-LD</li>
+                        <li>Custom schema input</li>
+                        <li>Rich snippet optimization</li>
                     </ul>
                 </div>
                 
                 <div class="feature">
-                    <h3>🗺️ Sitemap & More</h3>
+                    <h3>📱 Social Media</h3>
                     <ul>
-                        <li>XML sitemap generation</li>
-                        <li>Admin settings page</li>
-                        <li>Global SEO defaults</li>
-                        <li>Per-page customization</li>
+                        <li>Open Graph (Facebook)</li>
+                        <li>Twitter Cards</li>
+                        <li>Custom social images</li>
+                        <li>Platform-specific content</li>
                     </ul>
                 </div>
             </div>
@@ -249,14 +249,18 @@
 ├── galaxy-seo.php                          (Main plugin file)
 ├── assets/
 │   ├── css/
-│   │   └── galaxy-seo-admin.css           (Admin styling)
+│   │   ├── galaxy-seo-admin.css           (Admin styling)
+│   │   └── galaxy-seo-posts-list.css      (Posts list modal styling)
 │   └── js/
-│       └── galaxy-seo-admin.js            (SEO scoring logic)
+│       ├── galaxy-seo-admin.js            (SEO scoring logic)
+│       └── galaxy-seo-posts-list.js       (Modal & AJAX handlers)
 └── includes/
     ├── class-galaxy-seo-meta-box.php      (Meta box UI & scoring)
     ├── class-galaxy-seo-frontend.php      (Meta tag output)
     ├── class-galaxy-seo-sitemap.php       (XML sitemap)
-    └── class-galaxy-seo-settings.php      (Admin settings)</pre>
+    ├── class-galaxy-seo-settings.php      (Admin settings)
+    ├── class-galaxy-seo-posts-list.php    (Posts list SEO Edit modal)
+    └── class-galaxy-seo-schema.php        (Schema markup generation)</pre>
             </div>
             
             <div style="text-align: center; margin-top: 30px;">
