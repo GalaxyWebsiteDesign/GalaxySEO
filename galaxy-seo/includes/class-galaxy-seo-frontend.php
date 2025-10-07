@@ -101,10 +101,14 @@ class Galaxy_SEO_Frontend {
     }
 
     private function output_open_graph_tags($post, $seo_title, $seo_description) {
-        $title = !empty($seo_title) ? $seo_title : get_the_title($post->ID);
-        $description = !empty($seo_description) ? $seo_description : wp_trim_words(strip_tags($post->post_content), 30);
+        $og_title = get_post_meta($post->ID, '_galaxy_seo_og_title', true);
+        $og_description = get_post_meta($post->ID, '_galaxy_seo_og_description', true);
+        $og_image = get_post_meta($post->ID, '_galaxy_seo_og_image', true);
+        
+        $title = !empty($og_title) ? $og_title : (!empty($seo_title) ? $seo_title : get_the_title($post->ID));
+        $description = !empty($og_description) ? $og_description : (!empty($seo_description) ? $seo_description : wp_trim_words(strip_tags($post->post_content), 30));
         $url = get_permalink($post->ID);
-        $image = get_the_post_thumbnail_url($post->ID, 'large');
+        $image = !empty($og_image) ? $og_image : get_the_post_thumbnail_url($post->ID, 'large');
 
         echo '<meta property="og:title" content="' . esc_attr($title) . '">' . "\n";
         echo '<meta property="og:description" content="' . esc_attr($description) . '">' . "\n";
@@ -121,9 +125,13 @@ class Galaxy_SEO_Frontend {
     }
 
     private function output_twitter_tags($post, $seo_title, $seo_description) {
-        $title = !empty($seo_title) ? $seo_title : get_the_title($post->ID);
-        $description = !empty($seo_description) ? $seo_description : wp_trim_words(strip_tags($post->post_content), 30);
-        $image = get_the_post_thumbnail_url($post->ID, 'large');
+        $twitter_title = get_post_meta($post->ID, '_galaxy_seo_twitter_title', true);
+        $twitter_description = get_post_meta($post->ID, '_galaxy_seo_twitter_description', true);
+        $og_image = get_post_meta($post->ID, '_galaxy_seo_og_image', true);
+        
+        $title = !empty($twitter_title) ? $twitter_title : (!empty($seo_title) ? $seo_title : get_the_title($post->ID));
+        $description = !empty($twitter_description) ? $twitter_description : (!empty($seo_description) ? $seo_description : wp_trim_words(strip_tags($post->post_content), 30));
+        $image = !empty($og_image) ? $og_image : get_the_post_thumbnail_url($post->ID, 'large');
 
         echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
         echo '<meta name="twitter:title" content="' . esc_attr($title) . '">' . "\n";
